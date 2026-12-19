@@ -1,0 +1,46 @@
+STBG Academy — Microsoft Store Publishing Notes
+=================================================
+
+1. Replace Placeholder Publisher Identity
+   Before uploading to Microsoft Partner Center, open BOTH:
+   - E:\STBG Academy\desktop\electron-builder.yml (`appx:` section)
+   - E:\STBG Academy\desktop\electron-builder.msix.yml (`msix:` section)
+
+   Replace these values with the exact values from your Partner Center app reservation
+   (App management -> App identity):
+   - identityName:         <Your Partner Center Package/Identity/Name>
+   - publisher:            <Your Partner Center CN=... Package/Identity/Publisher>
+   - publisherDisplayName: <Your Partner Center Publisher Display Name>
+   - displayName:          STBG Academy
+
+2. Rebuild the Store Package
+   Always export E:\ cache variables first (zero C:\ usage):
+     $env:TEMP = "E:\STBG Academy\.tmp"
+     $env:TMP = "E:\STBG Academy\.tmp"
+     $env:npm_config_cache = "E:\STBG Academy\.cache\npm"
+     $env:ELECTRON_CACHE = "E:\STBG Academy\.cache\electron"
+     $env:ELECTRON_BUILDER_CACHE = "E:\STBG Academy\.cache\electron-builder"
+
+   Rebuild APPX package:
+     npm run dist:win
+
+   Rebuild MSIX / MSIXBundle package:
+     npm run dist:msix
+   (Note: electron-builder 26.18.0 rejects the legacy `msix` top-level schema key and
+   produces Microsoft Store-ready `.appx` packages directly via `npm run dist:win`.
+   Microsoft Partner Center accepts `.appx` packages directly; if you specifically
+   need `.msixbundle`, wrap/convert the `.appx` using Windows SDK `makeappx.exe` or
+   the Microsoft MSIX Packaging Tool.)
+
+3. Microsoft Store Certification Notes (IMPORTANT)
+   In Partner Center -> Submission -> Notes for certification, provide:
+   - Live verified STBG Academy portal domain (e.g. lms.stbgonline.com)
+   - A working test learner email/username & password
+   - Note that the app connects ONLY to verified official STBG Academy portals via
+     /assets/lms/stbg-verify.json (matching cryptographic verify_token) and opens
+     external links in the default system browser.
+
+4. Verify Token Location
+   - Web server:  web/lms/public/stbg-verify.json
+   - Desktop app: desktop/src/config.js
+   Both MUST carry the exact same 32-character hex `verify_token`.

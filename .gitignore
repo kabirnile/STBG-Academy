@@ -1,0 +1,19 @@
+# Local workspace caches & temp (never commit)
+.tmp/
+.cache/
+.env
+
+# Node & build outputs
+desktop/node_modules/
+desktop/dist/
+web/frontend/node_modules/
+
+# Logs
+*.log
+
+# Compiled Windows installers / Store packages
+*.exe
+*.appx
+*.msix
+*.msixbundle
+*.blockmap

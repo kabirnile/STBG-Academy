@@ -1,0 +1,30 @@
+{
+  "name": "stbg-academy-desktop",
+  "version": "1.0.0",
+  "description": "STBG Academy — Official Desktop Learning Portal",
+  "main": "src/main.js",
+  "author": {
+    "name": "STBG Academy",
+    "url": "https://stbgonline.com"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "generate-assets": "node scripts/generate-assets.js",
+    "start": "electron .",
+    "check": "node --check src/config.js && node --check src/verifier.js && node --check src/preload.js && node --check src/offline-preload.js && node --check src/main.js && node --check src/connect.js && node --check scripts/generate-assets.js",
+    "dist:win": "electron-builder --win nsis appx --x64 --config electron-builder.yml",
+    "dist:msix": "electron-builder --win msix --x64 --config electron-builder.msix.yml"
+  },
+  "dependencies": {
+    "@fontsource/allura": "^5.1.0",
+    "@fontsource/cormorant-garamond": "^5.1.0",
+    "@fontsource/plus-jakarta-sans": "^5.1.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12",
+    "jimp": "^0.22.12",
+    "png-to-ico": "^2.1.8"
+  }
+}

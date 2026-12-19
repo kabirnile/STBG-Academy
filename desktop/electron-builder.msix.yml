@@ -1,0 +1,35 @@
+appId: "com.stbgacademy.desktop"
+productName: "STBG Academy"
+copyright: "Copyright © 2026 STBG Academy"
+directories:
+  output: "dist"
+  buildResources: "build"
+files:
+  - "src/**/*"
+  - "build/icon.png"
+  - "build/icon.ico"
+  - "build/tray-icon.png"
+  - "node_modules/@fontsource/allura/**/*"
+  - "node_modules/@fontsource/cormorant-garamond/**/*"
+  - "node_modules/@fontsource/plus-jakarta-sans/**/*"
+  - "package.json"
+asar: true
+win:
+  icon: "build/icon.ico"
+  forceCodeSigning: false
+  signExecutable: false
+  target:
+    - target: "msix"
+      arch: ["x64"]
+msix:
+  applicationId: "STBGAcademy"
+  identityName: "STBGAcademy.Portal"
+  displayName: "STBG Academy"
+  publisherDisplayName: "STBG Academy"
+  publisher: "CN=PLACEHOLDER_REPLACE_WITH_PARTNER_CENTER_ID"
+  backgroundColor: "#080A0F"
+  showNameOnTiles: false
+  capabilities:
+    - "runFullTrust"
+    - "internetClient"
+  createMsixbundle: true

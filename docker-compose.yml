@@ -1,0 +1,153 @@
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --skip-innodb-read-only-compressed
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-ChangeMeDB2026!}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-ChangeMeDB2026!}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis-cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis-queue:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  create-site:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: stbg-academy-lms:latest
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis-cache:
+        condition: service_healthy
+      redis-queue:
+        condition: service_healthy
+    environment:
+      SITE_NAME: ${SITE_NAME:-frontend}
+      SITE_URL: ${SITE_URL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ChangeMeSTBG2026!}
+      DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-ChangeMeDB2026!}
+      DB_HOST: db
+      DB_PORT: "3306"
+      REDIS_CACHE: redis://redis-cache:6379
+      REDIS_QUEUE: redis://redis-queue:6379
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+    command: ["/usr/local/bin/stbg-init-site.sh"]
+
+  backend:
+    image: stbg-academy-lms:latest
+    restart: unless-stopped
+    depends_on:
+      create-site:
+        condition: service_completed_successfully
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+    command:
+      - /home/frappe/frappe-bench/env/bin/gunicorn
+      - --chdir=/home/frappe/frappe-bench/sites
+      - --bind=0.0.0.0:8000
+      - --threads=4
+      - --workers=2
+      - --worker-class=gthread
+      - --worker-tmp-dir=/dev/shm
+      - --timeout=120
+      - --preload
+      - frappe.app:application
+
+  websocket:
+    image: stbg-academy-lms:latest
+    restart: unless-stopped
+    depends_on:
+      create-site:
+        condition: service_completed_successfully
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+    command: ["node", "/home/frappe/frappe-bench/apps/frappe/socketio.js"]
+
+  queue-short:
+    image: stbg-academy-lms:latest
+    restart: unless-stopped
+    depends_on:
+      create-site:
+        condition: service_completed_successfully
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+    command: ["bench", "worker", "--queue", "short,default"]
+
+  queue-long:
+    image: stbg-academy-lms:latest
+    restart: unless-stopped
+    depends_on:
+      create-site:
+        condition: service_completed_successfully
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+    command: ["bench", "worker", "--queue", "long,default,short"]
+
+  scheduler:
+    image: stbg-academy-lms:latest
+    restart: unless-stopped
+    depends_on:
+      create-site:
+        condition: service_completed_successfully
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+    command: ["bench", "schedule"]
+
+  frontend:
+    image: stbg-academy-lms:latest
+    restart: unless-stopped
+    depends_on:
+      - backend
+      - websocket
+    environment:
+      BACKEND: backend:8000
+      SOCKETIO: websocket:9000
+      FRAPPE_SITE_NAME_HEADER: ${SITE_NAME:-frontend}
+      CLIENT_MAX_BODY_SIZE: 50m
+      PROXY_READ_TIMEOUT: "120"
+    ports:
+      - "${HTTP_PORT:-8080}:8080"
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+    command: ["/usr/local/bin/stbg-nginx-entrypoint.sh"]
+
+volumes:
+  db-data:
+  sites:
+  logs:

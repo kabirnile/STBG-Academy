@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline';" />
+  <title>STBG Academy</title>
+  <link rel="stylesheet" href="../node_modules/@fontsource/plus-jakarta-sans/400.css" />
+  <link rel="stylesheet" href="../node_modules/@fontsource/plus-jakarta-sans/600.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; background: #080A0F; color: #F5F7FA;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 32px;
+    }
+    .card { max-width: 440px; }
+    .logo { width: 56px; height: 56px; border-radius: 50%; margin-bottom: 18px; }
+    h1 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    p { font-size: 13.5px; color: #8A94A6; line-height: 1.55; margin-bottom: 24px; }
+    .actions { display: flex; gap: 10px; justify-content: center; }
+    button {
+      height: 40px; padding: 0 20px; border-radius: 999px; font-size: 13px;
+      font-weight: 600; cursor: pointer; font-family: inherit; border: 1px solid transparent;
+    }
+    .primary { background: #F5F7FA; color: #080A0F; }
+    .secondary { background: #0F131C; color: #F5F7FA; border-color: rgba(255,255,255,0.12); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="../build/icon.png" alt="STBG Academy" class="logo" />
+    <h1>Connection interrupted</h1>
+    <p>STBG Academy could not reach your learning portal right now. Check your internet connection or try again in a moment. Your login session remains saved.</p>
+    <div class="actions">
+      <button type="button" class="primary" id="retry-btn">Retry</button>
+      <button type="button" class="secondary" id="switch-btn">Switch Domain</button>
+    </div>
+  </div>
+  <script>
+    document.getElementById('retry-btn').addEventListener('click', () => window.stbgOffline.retry());
+    document.getElementById('switch-btn').addEventListener('click', () => window.stbgOffline.switchDomain());
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self';" />
+  <title>STBG Academy</title>
+  <link rel="stylesheet" href="../node_modules/@fontsource/allura/400.css" />
+  <link rel="stylesheet" href="../node_modules/@fontsource/cormorant-garamond/400-italic.css" />
+  <link rel="stylesheet" href="../node_modules/@fontsource/plus-jakarta-sans/400.css" />
+  <link rel="stylesheet" href="../node_modules/@fontsource/plus-jakarta-sans/500.css" />
+  <link rel="stylesheet" href="../node_modules/@fontsource/plus-jakarta-sans/600.css" />
+  <link rel="stylesheet" href="connect.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="titlebar">
+    <div class="titlebar-drag"></div>
+    <div class="window-controls">
+      <button type="button" class="win-btn" id="btn-min" aria-label="Minimize">
+        <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+          <path d="M1 6h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+      </button>
+      <button type="button" class="win-btn" id="btn-max" aria-label="Maximize">
+        <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="9" height="9" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </button>
+      <button type="button" class="win-btn win-close" id="btn-close" aria-label="Close">
+        <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+          <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero" aria-label="STBG Academy portal connection">
+      <div class="crest-wrap">
+        <img
+          src="../build/icon.png"
+          alt="STBG Academy"
+          class="crest"
+          width="68"
+          height="68"
+          draggable="false"
+        />
+      </div>
+
+      <h1 class="brand-script">STBG Academy</h1>
+      <p class="subtitle">Connect to your official learning portal</p>
+
+      <form class="portal-form" id="portal-form" novalidate autocomplete="off">
+        <div class="url-capsule" id="url-capsule">
+          <span class="protocol-lock" aria-hidden="true">https://</span>
+          <span class="divider" aria-hidden="true"></span>
+          <input
+            type="text"
+            id="domain-input"
+            name="domain"
+            class="domain-input"
+            placeholder="example.com"
+            aria-label="STBG Academy portal domain"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            autofocus
+          />
+          <button type="submit" class="proceed-btn" id="proceed-btn">
+            <span class="btn-label" id="btn-label">Proceed</span>
+            <span class="btn-spinner" id="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="status-slot" id="status-slot" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <button type="button" class="footer-link" id="official-link">Visit stbgonline.com</button>
+  </footer>
+
+  <script src="connect.js"></script>
+</body>
+</html>

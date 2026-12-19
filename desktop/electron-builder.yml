@@ -1,0 +1,42 @@
+appId: "com.stbgacademy.desktop"
+productName: "STBG Academy"
+copyright: "Copyright © 2026 STBG Academy"
+artifactName: "STBG-Academy-Setup-${version}-${arch}.${ext}"
+directories:
+  output: "dist"
+  buildResources: "build"
+files:
+  - "src/**/*"
+  - "build/icon.png"
+  - "build/icon.ico"
+  - "build/tray-icon.png"
+  - "node_modules/@fontsource/allura/**/*"
+  - "node_modules/@fontsource/cormorant-garamond/**/*"
+  - "node_modules/@fontsource/plus-jakarta-sans/**/*"
+  - "package.json"
+asar: true
+win:
+  icon: "build/icon.ico"
+  forceCodeSigning: false
+  signExecutable: false
+  target:
+    - target: "nsis"
+      arch: ["x64"]
+    - target: "appx"
+      arch: ["x64"]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "STBG Academy"
+  artifactName: "STBG-Academy-Setup-${version}-${arch}.${ext}"
+appx:
+  applicationId: "STBGAcademy"
+  identityName: "STBGAcademy.Portal"
+  displayName: "STBG Academy"
+  publisherDisplayName: "STBG Academy"
+  publisher: "CN=PLACEHOLDER_REPLACE_WITH_PARTNER_CENTER_ID"
+  backgroundColor: "#080A0F"
+  showNameOnTiles: false
+  artifactName: "STBG-Academy-${version}-${arch}.${ext}"

@@ -1,0 +1,8 @@
+{
+  "app": "stbg-academy-lms",
+  "brand": "STBG Academy",
+  "website": "https://stbgonline.com",
+  "lms_path": "/lms",
+  "schema_version": "1.0.0",
+  "verify_token": "6068c73e8fd100a0b1198f212c0c31f3"
+}
